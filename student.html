@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<input type="text" name="" id="">
+<body>
+    <script>
+ 
+class Student {
+    constructor(name, mark1, mark2, mark3) {
+        this.name = name;
+        this.mark1 = mark1;
+        this.mark2 = mark2;
+        this.mark3 = mark3;
+    }
+    
+    total() {
+        return this.mark1 + this.mark2 + this.mark3;
+    }
+    
+    average() {
+        return this.total() / 3;
+    }
+    
+    display() {
+        console.log("Name: " + this.name);device-width
+        console.log("Mark 1: " + this.mark1);
+        console.log("Mark 2: " + this.mark2);
+        console.log("Mark 3: " + this.mark3);
+        console.log("Total Marks: " + this.total());
+        console.log("Average Marks: " + this.average());
+    }
+}
+
+// Taking input from user
+let name = prompt("Enter student name:");
+let m1 = Number(prompt("Enter mark 1:"));
+let m2 = Number(prompt("Enter mark 2:"));
+let m3 = Number(prompt("Enter mark 3:"));
+
+// Creating object
+let s1 = new Student(name, m1, m2, m3);
+
+// Displaying result
+s1.display();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        input {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+      
+        }
+        button {
+            padding: 10px 16px;
+            margin: 5px;
+            border-radius: 4px;
+            background-color: #4a5568;
+            color: white;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            
+            margin-top: 20px;
+            border-radius: 6px;
+          
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            color: #2d3748;
+            background-color: #8cfae6;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Shopping List</h2>
+    <input type="text" id="itemName" placeholder="Enter Item Name">
+    <input type="number" id="itemQuantity" placeholder="Quantity" min="1">
+    <button type="button" id="submitBtn" onclick="addItem()">Add Item</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sl. No</th>
+                <th>Item Name</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="itemTable"></tbody>
+    </table>
+
+    <script>
+        let items = [];
+        let editIndex = -1;
+
+        function addItem() {
+            const nameInput = document.getElementById("itemName");
+            const quantityInput = document.getElementById("itemQuantity");
+            const name = nameInput.value.trim();
+            const quantity = Number(quantityInput.value);
+
+            
+
+            if (editIndex === -1) {
+                items.push({ name: name, quantity: quantity });
+            } else {
+                items[editIndex] = { name: name, quantity: quantity };
+                editIndex = -1;
+                document.getElementById("submitBtn").innerText = "Add Item";
+            }
+
+            nameInput.value = "";
+            quantityInput.value = "";
+            displayItems();
+        }
+
+        function displayItems() {
+            const table = document.getElementById("itemTable");
+            table.innerHTML = "";
+
+            items.forEach(function (item, index) {
+                table.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${item.name}</td>
+                        <td>${item.quantity}</td>
+                        <td>
+                            <button class="btn-edit" onclick="editItem(${index})">Edit</button>
+                            <button class="btn-delete" onclick="deleteItem(${index})">Delete</button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function editItem(index) {
+            document.getElementById("itemName").value = items[index].name;
+            document.getElementById("itemQuantity").value = items[index].quantity;
+            editIndex = index;
+            document.getElementById("submitBtn").innerText = "Update Item";
+        }
+
+        function deleteItem(index) {
+            items.splice(index, 1);
+
+            if (editIndex === index) {
+                editIndex = -1;
+                document.getElementById("itemName").value = "";
+                document.getElementById("itemQuantity").value = "";
+                document.getElementById("submitBtn").innerText = "Add Item";
+            } else if (editIndex > index) {
+                editIndex--;
+            }
+
+            displayItems();
+        }
+    </script>
+</body>
+</html>

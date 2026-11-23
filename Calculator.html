@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calulator</title>
+</head>
+<body>
+   <table align="center" border="2">
+     <tr>
+        <td colspan="2" align="center">Sample Calulator</td>
+    </tr>
+
+    <tr>
+        <td>First Number</td>
+        <td><input type="text" name="txt_num1" id="a" placeholder="Enter A Number" >
+            </td>
+    </tr>
+    <tr>
+        <td>second NUmber</td>
+        <td><input type="text" namadde="txt_num2" id="b" placeholder="enter Second NUmber"></td>
+    
+    </tr>
+    <tr> 
+        <td align="center" colspan="2">
+        <button onclick="add()" >ADD</button>
+        <button onclick="sub()" >sub</button>
+        <button onclick="mul()" >mult</button>
+        </td>
+    </tr>
+
+   <tr>
+        <td>Answer</td>
+        <td id="result"></td>
+    </tr>
+
+   </table>
+   <script>
+
+    function add()
+    {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+    document.getElementById("result").innerHTML=a+b;
+    }
+    function sub()
+    {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+    document.getElementById("result").innerHTML=b-a;
+    }
+    function mul()
+    {
+    let a = Number(document.getElementById("a").value);
+    let b = Number(document.getElementById("b").value);
+    document.getElementById("result").innerHTML=a*b;
+    }
+
+     
+   </script>
+   
+    
+</body>
+</html>

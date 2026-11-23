@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="2">
+        <tr>
+            <td>Enter value</td>
+            <td><input type="text" name="txt_name" id="mess"></td>
+        </tr>
+
+         <tr>
+            <td  colspan="2"  align="center"><button onclick="addpara()" >Add </button></td>
+         </tr>      
+    </table>
+
+    <br>
+
+    <table border="2" >
+        <tr>
+            <th>
+            value
+            </th>
+            <tbody id="content"
+            ></tbody>
+        </tr>
+    </table>
+
+
+
+<div id="content"></div>
+
+</body>
+<script>
+    function addpara(){
+        let f1=document.createElement("p");
+        f1.textContent=document.getElementById("mess").value;
+        document.getElementById("content").appendChild(f1);
+        // document.querySelector("button").disabled=true;
+    }
+</script>
+</html>

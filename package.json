@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "git": "^0.1.5",
+    "mysql2": "^3.24.6",
+    "oracledb": "^26.0.0"
+  }
+}
